@@ -18,8 +18,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&amp;display=swap" rel="stylesheet">
 <style>/* VOICE: a black box theatre before the show: dark, warm, a single light moving.
-   IDEA: the page is a stage. A follow spot (tungsten amber gel) tracks the visitor; type stretches like a curtain opening.
-   PICTURE: full-bleed documentation photographs, dimmed until the spot finds them; project list rows flood with their image.
+   IDEA: the page is a stage; type stretches like a curtain opening, amber gel marks what's live.
+   PICTURE: full-bleed documentation photographs; project list rows flood with their image.
    COLOUR: stage black #000, floor #141414, rule #2b2b2b, work-light #F2EFE8, dim #8f8b84, gel amber #FFB36B.
    TYPE: Archivo variable (width 62–125, weight 100–900). Display set expanded and heavy; body at normal width. */
 :root{--bg:#000;--floor:#141414;--rule:#2b2b2b;--ink:#F2EFE8;--mute:#8f8b84;--gel:#FFB36B;color-scheme:dark}
@@ -43,11 +43,6 @@ body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation:grain 1s steps(4) infinite}
 @keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
-
-/* the follow spot */
-.spot{position:fixed;inset:0;z-index:55;pointer-events:none;mix-blend-mode:screen;
-  background:radial-gradient(circle 340px at var(--sx,50%) var(--sy,30%),rgba(255,179,107,.13),rgba(255,179,107,.04) 45%,transparent 70%);transition:opacity .6s}
-.spot.off{opacity:0}
 
 /* header */
 .top{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);transition:transform .35s cubic-bezier(.2,.7,.1,1)}
@@ -75,11 +70,9 @@ body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;
 .proj .lede{margin-top:28px;animation:none}
 @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 
-/* hero: iris opens; afterwards the follow spot lights it */
+/* hero: iris opens, then colour blooms */
 .hero{margin:0;position:relative;background:#000;overflow:hidden}
 .hero img{width:100%;height:min(80vh,920px);object-fit:cover;animation:iris 1.6s cubic-bezier(.65,0,.2,1) .6s both,bloom 2.4s ease 1.7s both}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:radial-gradient(circle 420px at var(--hx,50%) var(--hy,50%),transparent 0,rgba(0,0,0,.18) 45%,rgba(0,0,0,.62) 100%)}
 @keyframes iris{from{clip-path:circle(0% at 50% 45%)}to{clip-path:circle(75% at 50% 45%)}}
 @keyframes bloom{from{filter:grayscale(1) brightness(.7)}to{filter:none}}
 .hero figcaption{position:absolute;left:0;right:0;bottom:0;padding-bottom:14px;z-index:1;animation:fade 1s ease 2s both}
@@ -266,7 +259,6 @@ figcaption,.credit{font-size:13px;color:var(--mute);line-height:1.45}
   .top nav{gap:2px 16px;font-size:14px}
   .foot .wrap{grid-template-columns:1fr}
   .lightbox .lbp,.lightbox .lbn{top:auto;bottom:12px;margin:0}
-  .spot{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -281,7 +273,6 @@ figcaption,.credit{font-size:13px;color:var(--mute);line-height:1.45}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Ryan Jenkins", "jobTitle": "Technical Director & Producer", "description": "Technical director and producer for contemporary art, performance and film.", "url": "https://www.ryanjenkins.work/", "telephone": "+1-774-261-0273", "address": {"@type": "PostalAddress", "addressLocality": "Worcester", "addressRegion": "MA", "addressCountry": "US"}, "sameAs": ["https://www.linkedin.com/in/ryan-jenkins-63a50343/", "https://www.instagram.com/ryantjenkins/"], "alumniOf": "Rensselaer Polytechnic Institute"}</script>
 </head>
 <body>
-<div class="spot off" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html">Ryan Jenkins</a>
@@ -388,45 +379,11 @@ figcaption,.credit{font-size:13px;color:var(--mute);line-height:1.45}
     btn.setAttribute('aria-pressed', String(p));
   });
 
-  // Title cards: soft light follows the pointer
-  for (const tc of document.querySelectorAll('.tc')) {
-    tc.addEventListener('pointermove', ev => {
-      const r = tc.getBoundingClientRect();
-      tc.style.setProperty('--mx', ((ev.clientX - r.left) / r.width * 100) + '%');
-      tc.style.setProperty('--my', ((ev.clientY - r.top) / r.height * 100) + '%');
-    });
-  }
-
   // On touch screens there is no hover: bring cards to colour as they reach mid-screen
   if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver(es => es.forEach(en => en.target.classList.toggle('lit', en.isIntersecting)),
       { rootMargin: '-35% 0px -35% 0px' });
     document.querySelectorAll('.card, .cue').forEach(c => io.observe(c));
-  }
-}
-
-{
-  // Follow spot: a warm light that trails the pointer; on the hero it lights the photograph
-  const spot = document.querySelector('.spot');
-  const hero = document.querySelector('.hero');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (spot && matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    let tx = innerWidth / 2, ty = innerHeight * .35, x = tx, y = ty, run = false;
-    const step = () => {
-      x += (tx - x) * (still ? 1 : .12); y += (ty - y) * (still ? 1 : .12);
-      spot.style.setProperty('--sx', x + 'px'); spot.style.setProperty('--sy', y + 'px');
-      if (hero) {
-        const r = hero.getBoundingClientRect();
-        hero.style.setProperty('--hx', (x - r.left) + 'px'); hero.style.setProperty('--hy', (y - r.top) + 'px');
-      }
-      if (Math.abs(tx - x) + Math.abs(ty - y) > .5) requestAnimationFrame(step); else run = false;
-    };
-    const kick = () => { if (!run) { run = true; requestAnimationFrame(step); } };
-    addEventListener('pointermove', ev => { tx = ev.clientX; ty = ev.clientY; spot.classList.remove('off'); kick(); }, { passive: true });
-    addEventListener('scroll', kick, { passive: true });
-    document.addEventListener('pointerleave', () => spot.classList.add('off'));
-    // on load, the spot sweeps in from stage left
-    if (!still) { x = -200; y = innerHeight * .6; spot.classList.remove('off'); kick(); }
   }
 }
 </script>
