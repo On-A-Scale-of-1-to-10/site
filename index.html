@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dusk">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,7 +22,7 @@
    PICTURE: full-bleed documentation photographs; project list rows flood with their image.
    COLOUR: stage black #000, floor #141414, rule #2b2b2b, work-light #F2EFE8, dim #8f8b84, gel amber #FFB36B.
    TYPE: Archivo variable (width 62–125, weight 100–900). Display set expanded and heavy; body at normal width. */
-:root{--bg:#000;--floor:#141414;--rule:#2b2b2b;--ink:#F2EFE8;--mute:#8f8b84;--gel:#FFB36B;color-scheme:dark}
+:root{--hdr:rgba(0,0,0,.72);--photo:#F6F1E4;--on:#000;--now-bg:transparent;--now-ink:inherit;--cr-bg:transparent;--cr-ink:inherit;--cr-mute:var(--mute);--bg:#000;--floor:#141414;--rule:#2b2b2b;--ink:#F2EFE8;--mute:#8f8b84;--gel:#FFB36B;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px;-webkit-text-size-adjust:100%;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 "Archivo",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;font-stretch:100%;overflow-x:clip}
@@ -45,7 +45,7 @@ body::after{content:"";position:fixed;inset:-50%;z-index:60;pointer-events:none;
 @keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
 
 /* header */
-.top{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);transition:transform .35s cubic-bezier(.2,.7,.1,1)}
+.top{position:sticky;top:0;z-index:50;background:var(--hdr);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);transition:transform .35s cubic-bezier(.2,.7,.1,1)}
 .top.hide{transform:translateY(-100%)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;min-height:64px;padding-block:10px}
 .brand{font-weight:800;font-stretch:125%;font-size:15px;text-decoration:none;letter-spacing:.01em;text-transform:uppercase}
@@ -193,8 +193,8 @@ figcaption,.credit{font-size:13px;color:var(--mute);line-height:1.45}
 .split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:56px;align-items:start;margin-top:12px}
 .split figure{margin:28px 0 0}.split figcaption{padding-top:8px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;background:var(--gel);color:#000;text-decoration:none;font-size:15px;font-weight:700;transition:background .2s,transform .2s}
-.btn:hover{background:var(--ink);color:#000;transform:translateY(-2px)}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;background:var(--gel);color:var(--on);text-decoration:none;font-size:15px;font-weight:700;transition:background .2s,transform .2s}
+.btn:hover{background:var(--ink);color:var(--bg);transform:translateY(-2px)}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule)}
 .btn.ghost:hover{box-shadow:inset 0 0 0 1px var(--gel);color:var(--gel)}
 
@@ -250,6 +250,72 @@ figcaption,.credit{font-size:13px;color:var(--mute);line-height:1.45}
   .gal figure,.prog li{animation:fade linear both;animation-timeline:view();animation-range:entry 0% entry 35%}
 }
 
+/* ---------- home: showreel hero ---------- */
+.bhero{position:relative;height:min(92svh,940px);min-height:560px;margin-top:-65px;overflow:hidden;background:#000;color:var(--photo)}
+.bhero .name{color:var(--photo)}
+.slides{position:absolute;inset:0;animation:iris 1.6s cubic-bezier(.65,0,.2,1) .2s both}
+.slide{position:absolute;inset:0;margin:0;opacity:0;transition:opacity 1.4s ease}
+.slide.on{opacity:1}
+.slide img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%);transform:scale(1.02)}
+.slide.on img{animation:kb 9s linear both}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+.bhero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 24%,rgba(0,0,0,0) 40%,rgba(0,0,0,.9) 100%)}
+.bh-cap{position:absolute;z-index:2;bottom:clamp(28px,4vw,52px);right:max(4vw,18px);max-width:30ch;text-align:right;text-decoration:none;font-size:13px;line-height:1.4;color:var(--photo);animation:fade 1s ease 1.6s both;padding:4px 0}
+.bh-cap span{display:block}.rc-t{font-size:15px;font-weight:600}
+.rc-go{margin-top:4px;color:var(--gel);opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s}
+.bh-cap:hover .rc-go,.bh-cap:focus-visible .rc-go{opacity:1;transform:none}
+.bh-cap.swap{animation:capin .7s ease both}
+@keyframes capin{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.reelbar{border-top:1px solid var(--rule);background:var(--bg)}
+.reelbar .wrap{display:flex;align-items:stretch;gap:16px;padding-block:14px}
+.thumbs{flex:1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(104px,1fr);gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.thumbs::-webkit-scrollbar{display:none}
+.th{position:relative;scroll-snap-align:start;background:none;border:0;padding:0 0 8px;color:var(--mute);font:inherit;text-align:left;cursor:pointer}
+.thi{display:block;aspect-ratio:16/10;overflow:hidden;background:var(--floor)}
+.thi img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.6);transition:filter .4s,transform .6s}
+.th:hover .thi img,.th.on .thi img{filter:none}
+.th:hover .thi img{transform:scale(1.06)}
+.thl{display:block;margin-top:7px;font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s}
+.th:hover .thl,.th.on .thl{color:var(--ink)}
+.prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--rule)}
+.th.on .prog::after{content:"";position:absolute;inset:0;background:var(--gel);transform-origin:left;animation:prog 6s linear both}
+.reel-paused .th.on .prog::after{animation-play-state:paused}
+@keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.reelpause{flex:0 0 auto;align-self:center;background:none;color:var(--ink);border:1px solid var(--rule);font:inherit;font-size:14px;min-height:44px;padding:0 16px;cursor:pointer}
+.reelpause:hover{border-color:var(--gel);color:var(--gel)}
+.bh-txt{position:absolute;left:0;right:0;bottom:0;padding-bottom:clamp(28px,4vw,52px)}
+.bh-txt .role{color:var(--kick,var(--gel));font-size:15px;font-weight:600;margin:0 0 16px}
+.bh-txt .lede{margin-top:22px;max-width:620px;font-size:clamp(18px,1.6vw,22px)}
+.now{border-block:1px solid var(--rule)}
+.now .wrap{display:flex;flex-wrap:wrap;gap:8px 40px;padding-block:20px;font-size:15px}
+.now .nl{color:var(--gel);font-weight:600}
+.posters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 16px}
+.poster{display:block;text-decoration:none}
+.poster:hover{color:var(--ink)}
+.pv{aspect-ratio:3/4;overflow:hidden;background:var(--floor)}
+.pv img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.1,1)}
+.poster:hover .pv img,.poster:focus-visible .pv img{transform:scale(1.05)}
+.pv.stat{display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
+.stat b{font-size:clamp(30px,3.6vw,52px);font-weight:800;color:var(--gel);line-height:.9;font-stretch:112%}
+.stat span{font-size:15px;line-height:1.4;margin-top:8px}
+.pk{margin:12px 0 2px;font-size:13px;color:var(--gel)}
+.poster h3{font-size:20px;font-weight:800;font-stretch:105%;text-transform:uppercase;line-height:1.05;transition:color .3s}
+.poster:hover h3{color:var(--gel)}
+.ps{margin:4px 0 0;font-size:14px;line-height:1.4;color:var(--mute)}
+.credits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 64px;margin:0}
+.credits div{display:flex;justify-content:space-between;gap:24px;padding:18px 0;border-bottom:1px solid var(--rule)}
+.credits dt{flex:0 0 auto;color:var(--mute);font-size:15px}
+.credits dd{margin:0;font-size:18px;font-weight:600;text-align:right;line-height:1.4}
+.endrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px}
+.endrow .press{font-size:clamp(22px,2.4vw,30px);max-width:820px}
+.foot a{display:inline-block;padding:3px 0}
+.top nav a{min-width:24px;text-align:center}
+@media (max-width:1100px){.posters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:800px){.credits{grid-template-columns:1fr}}
+@media (max-width:700px){.posters{grid-template-columns:repeat(2,minmax(0,1fr))}.pv.stat{padding:16px}}
+@media (max-width:380px){.stat b{font-size:30px}}
+@media (max-width:600px){.bhero{height:88svh;min-height:520px}.bh-cap{top:auto;bottom:auto;display:none}.thumbs{grid-auto-columns:92px}.reelpause{padding:0 12px}.credits div{flex-direction:column;gap:4px}.credits dd{text-align:left}}
+
 @media (max-width:900px){.split{grid-template-columns:1fr;gap:12px}.introgrid{grid-template-columns:1fr}}
 @media (max-width:600px){
   body{font-size:16px}
@@ -267,8 +333,42 @@ figcaption,.credit{font-size:13px;color:var(--mute);line-height:1.45}
   .crawl .track{flex-wrap:wrap;width:auto}
   .crawl .track span:nth-child(n+17){display:none}
   .crawlbtn{display:none}
+  .reelpause{display:none}
   body::after{display:none}
 }
+
+/* ================= softer colour schemes ================= */
+/* A  Stone: warm light grey, dark ink, muted teal */
+html[data-theme="stone"]{--bg:#E8E5DF;--floor:#DEDAD2;--rule:#CBC6BC;--ink:#2B2925;--mute:#5C5851;--gel:#2F6B6E;--on:#F4F2EE;--hdr:rgba(232,229,223,.92);
+  --kick:#E6D7B6;--now-bg:#DEDAD2;--now-ink:#2B2925;--cr-bg:#DEDAD2;--cr-ink:#2B2925;--cr-mute:#5C5851;color-scheme:light}
+/* B  Slate: soft charcoal, warm off-white type, gentle amber */
+html[data-theme="slate"]{--bg:#1F2327;--floor:#282D32;--rule:#3A4047;--ink:#E6E2DA;--mute:#AEB3B8;--gel:#D9A86C;--on:#1F2327;--hdr:rgba(31,35,39,.9);
+  --now-bg:#282D32;--now-ink:#E6E2DA;--cr-bg:#282D32;--cr-ink:#E6E2DA;--cr-mute:#AEB3B8}
+/* C  Dusk: muted navy, sand type, soft gold */
+html[data-theme="dusk"]{--bg:#232A35;--floor:#2B3340;--rule:#3E4756;--ink:#E9E4DA;--mute:#B4B9C2;--gel:#CDB88E;--on:#232A35;--hdr:rgba(35,42,53,.9);
+  --now-bg:#2B3340;--now-ink:#E9E4DA;--cr-bg:#2B3340;--cr-ink:#E9E4DA;--cr-mute:#B4B9C2}
+html[data-theme]{background:var(--bg)}
+html[data-theme] .top nav a{color:var(--mute)}
+html[data-theme] .top nav a:hover{color:var(--ink)}
+html[data-theme] .top nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gel);text-decoration-thickness:2px;text-underline-offset:.35em}
+html[data-theme] .thl,html[data-theme] .ps,html[data-theme] .credits dt{color:var(--mute)}
+html[data-theme] .th.on .thl{color:var(--ink);font-weight:600}
+html[data-theme] .th.on .prog::after{background:var(--gel)}
+html[data-theme] .sh{color:var(--mute);font-size:15px;font-weight:600}
+html[data-theme] .pk{color:var(--gel);font-weight:600}
+html[data-theme] .press span{color:var(--mute)}
+html[data-theme] body::after{display:none}
+html[data-theme] .now{border:0}
+html[data-theme] .now .nl{color:var(--gel)}
+.now{background:var(--now-bg);color:var(--now-ink)}
+.cband{background:var(--cr-bg);color:var(--cr-ink);margin-top:clamp(64px,8vw,120px);padding:clamp(48px,6vw,88px) 0}
+.cband .sect{padding-top:0}
+html .cband .credits dt,html[data-theme] .cband .credits dt{color:var(--cr-mute)}
+.cband .credits div{border-color:var(--rule)}
+html[data-theme="stone"] .cband .credits div{border-color:#C3BDB2}
+.tswitch{position:fixed;right:12px;bottom:12px;z-index:70;display:flex;gap:4px;background:#fff;padding:4px;border:1px solid #000;font-size:13px}
+.tswitch button{font:inherit;color:#000;background:#fff;border:0;min-height:32px;padding:0 10px;cursor:pointer}
+.tswitch button[aria-pressed="true"]{background:#000;color:#fff}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Ryan Jenkins", "jobTitle": "Technical Director & Producer", "description": "Technical director and producer for contemporary art, performance and film.", "url": "https://www.ryanjenkins.work/", "telephone": "+1-774-261-0273", "address": {"@type": "PostalAddress", "addressLocality": "Worcester", "addressRegion": "MA", "addressCountry": "US"}, "sameAs": ["https://www.linkedin.com/in/ryan-jenkins-63a50343/", "https://www.instagram.com/ryantjenkins/"], "alumniOf": "Rensselaer Polytechnic Institute"}</script>
 </head>
@@ -280,24 +380,37 @@ figcaption,.credit{font-size:13px;color:var(--mute);line-height:1.45}
 </div></header>
 <main id="main">
 
-<section class="intro wrap">
+<section class="bhero" aria-label="Project highlights">
+<div class="slides"><figure class="slide on" data-t="Lucy Raven &amp;amp; Deantoni Parks, &lt;em&gt;Murderers Bar&lt;/em&gt;" data-c="AIR Festival 2026" data-h="air.html" style="--pos:50% 50%"><img src="img/1788098464343_screenshot_2026-08-28_at_3-36-13-pm-s.jpg" srcset="img/1788098464343_screenshot_2026-08-28_at_3-36-13-pm-s.jpg 800w, img/1788098464343_screenshot_2026-08-28_at_3-36-13-pm.jpg 2000w" sizes="100vw" width="2500" height="1709" alt="Lucy Raven &amp; Deantoni Parks, Murderers Bar"></figure><figure class="slide" data-t="Camille Henrot, &lt;em&gt;Commedia dell’arte&lt;/em&gt;" data-c="AIR Festival 2026" data-h="air.html" style="--pos:50% 40%"><img src="img/1788098492357_camille_henrot_0730_baranova-2496-s.jpg" srcset="img/1788098492357_camille_henrot_0730_baranova-2496-s.jpg 800w, img/1788098492357_camille_henrot_0730_baranova-2496.jpg 2000w" sizes="100vw" width="2500" height="1667" alt="Camille Henrot, Commedia dell’arte" loading="lazy" decoding="async"></figure><figure class="slide" data-t="Cannupa Hanska Luger, &lt;em&gt;VOLUME (III)&lt;/em&gt;" data-c="25th Biennale of Sydney" data-h="freelance.html#sydney" style="--pos:50% 50%"><img src="img/bos-volume-iii-s.jpg" srcset="img/bos-volume-iii-s.jpg 800w, img/bos-volume-iii.jpg 2000w" sizes="100vw" width="3500" height="2333" alt="Cannupa Hanska Luger, VOLUME (III)" loading="lazy" decoding="async"></figure><figure class="slide" data-t="Charles Atlas, Rashaun Mitchell &amp;amp; Silas Riener, &lt;em&gt;Tesseract&lt;/em&gt;" data-c="EMPAC" data-h="empac.html" style="--pos:50% 50%"><img src="img/1487863461951_2015_charlie_atlas_175-s.jpg" srcset="img/1487863461951_2015_charlie_atlas_175-s.jpg 800w, img/1487863461951_2015_charlie_atlas_175.jpg 2000w" sizes="100vw" width="2500" height="1668" alt="Charles Atlas, Rashaun Mitchell &amp; Silas Riener, Tesseract" loading="lazy" decoding="async"></figure><figure class="slide" data-t="Ivan Cheng, &lt;em&gt;16&lt;/em&gt;" data-c="AIR Festival 2026" data-h="air.html" style="--pos:50% 45%"><img src="img/1788098494780_ivan_cheng_16_show_baranova-293-s.jpg" srcset="img/1788098494780_ivan_cheng_16_show_baranova-293-s.jpg 800w, img/1788098494780_ivan_cheng_16_show_baranova-293.jpg 2000w" sizes="100vw" width="2500" height="1667" alt="Ivan Cheng, 16" loading="lazy" decoding="async"></figure><figure class="slide" data-t="Steadicam &amp;amp; camera" data-c="Camera &amp;amp; Steadicam" data-h="camera.html" style="--pos:50% 30%"><img src="img/1487858729610_image-asset-s.jpg" srcset="img/1487858729610_image-asset-s.jpg 800w, img/1487858729610_image-asset.jpg 2000w" sizes="100vw" width="2500" height="1667" alt="Steadicam &amp; camera" loading="lazy" decoding="async"></figure><figure class="slide" data-t="Cannupa Hanska Luger, &lt;em&gt;Buffalo Nation&lt;/em&gt;" data-c="Editing &amp;amp; color" data-h="freelance.html#buffalo-nation" style="--pos:50% 45%"><img src="img/luger-buffalo-nation-denver-s.jpg" srcset="img/luger-buffalo-nation-denver-s.jpg 800w, img/luger-buffalo-nation-denver.jpg 2000w" sizes="100vw" width="1200" height="800" alt="Cannupa Hanska Luger, Buffalo Nation" loading="lazy" decoding="async"></figure><figure class="slide" data-t="&lt;em&gt;Nomad 2&lt;/em&gt;, Charlestown Navy Yard" data-c="Freelance" data-h="freelance.html#nomad-2" style="--pos:50% 50%"><img src="img/1767447480406_pxl_20250517_213952306-s.jpg" srcset="img/1767447480406_pxl_20250517_213952306-s.jpg 800w, img/1767447480406_pxl_20250517_213952306.jpg 2000w" sizes="100vw" width="2500" height="1877" alt="Nomad 2, Charlestown Navy Yard" loading="lazy" decoding="async"></figure><figure class="slide" data-t="Lucy Raven, &lt;em&gt;Demolition of a Wall&lt;/em&gt;" data-c="Whitney Biennial 2022" data-h="freelance.html#demolition" style="--pos:50% 50%"><img src="img/raven-demolition-whitney-s.jpg" srcset="img/raven-demolition-whitney-s.jpg 800w, img/raven-demolition-whitney.jpg 2000w" sizes="100vw" width="2048" height="1536" alt="Lucy Raven, Demolition of a Wall" loading="lazy" decoding="async"></figure><figure class="slide" data-t="Lyle Ashton Harris, &lt;em&gt;On Oracle&lt;/em&gt;" data-c="AIR Festival 2026" data-h="air.html" style="--pos:50% 40%"><img src="img/1788098494634_20260729_air_lyleashtonharrisperformance_elysemertz-28-s.jpg" srcset="img/1788098494634_20260729_air_lyleashtonharrisperformance_elysemertz-28-s.jpg 800w, img/1788098494634_20260729_air_lyleashtonharrisperformance_elysemertz-28.jpg 2000w" sizes="100vw" width="2500" height="1667" alt="Lyle Ashton Harris, On Oracle" loading="lazy" decoding="async"></figure></div>
+<div class="shade"></div>
+<a class="bh-cap" id="reelcap" href="air.html"><span class="rc-t">Lucy Raven &amp; Deantoni Parks, <em>Murderers Bar</em></span><span class="rc-c">AIR Festival 2026</span><span class="rc-go">See the project →</span></a>
+<div class="bh-txt wrap">
+<p class="role">Technical Director &amp; Producer — contemporary art, performance &amp; film</p>
 <h1 class="name" aria-label="Ryan Jenkins"><span class="ln" aria-hidden="true"><span class="wd"><span class="ch" style="--i:0">R</span><span class="ch" style="--i:1">y</span><span class="ch" style="--i:2">a</span><span class="ch" style="--i:3">n</span></span><span class="sp"> </span><span class="wd"><span class="ch" style="--i:5">J</span><span class="ch" style="--i:6">e</span><span class="ch" style="--i:7">n</span><span class="ch" style="--i:8">k</span><span class="ch" style="--i:9">i</span><span class="ch" style="--i:10">n</span><span class="ch" style="--i:11">s</span></span></span></h1>
-<div class="introgrid"><p class="role">Technical Director &amp; Producer<span>Contemporary art, performance &amp; film</span></p>
-<p class="lede">I turn artists’ visions into working reality: the technology, infrastructure and crews behind performances, films and installations.</p></div>
+<p class="lede">I turn artists’ visions into working reality: the technology, infrastructure and crews behind performances, films and installations.</p>
+</div>
 </section>
-<figure class="hero iris"><img src="img/1788098464343_screenshot_2026-08-28_at_3-36-13-pm-s.jpg" srcset="img/1788098464343_screenshot_2026-08-28_at_3-36-13-pm-s.jpg 800w, img/1788098464343_screenshot_2026-08-28_at_3-36-13-pm.jpg 2000w" sizes="100vw" width="2500" height="1709" alt="A monumental curved screen standing in an alpine meadow for Lucy Raven and Deantoni Parks’s Murderers Bar, AIR 2026">
-<figcaption class="wrap">Lucy Raven &amp; Deantoni Parks, <em>Murderers Bar</em>, AIR 2026, Aspen Art Museum</figcaption></figure>
+<div class="reelbar"><div class="wrap">
+<div class="thumbs"><button class="th on" type="button" data-i="0" aria-label="Show Lucy Raven &amp;amp; Deantoni Parks, Murderers Bar" aria-current="true"><span class="thi"><img src="img/1788098464343_screenshot_2026-08-28_at_3-36-13-pm-s.jpg" srcset="img/1788098464343_screenshot_2026-08-28_at_3-36-13-pm-s.jpg 800w, img/1788098464343_screenshot_2026-08-28_at_3-36-13-pm.jpg 2000w" sizes="140px" width="2500" height="1709" alt="" loading="lazy" decoding="async"></span><span class="thl">Murderers Bar</span><span class="prog"></span></button><button class="th" type="button" data-i="1" aria-label="Show Camille Henrot, Commedia dell’arte"><span class="thi"><img src="img/1788098492357_camille_henrot_0730_baranova-2496-s.jpg" srcset="img/1788098492357_camille_henrot_0730_baranova-2496-s.jpg 800w, img/1788098492357_camille_henrot_0730_baranova-2496.jpg 2000w" sizes="140px" width="2500" height="1667" alt="" loading="lazy" decoding="async"></span><span class="thl">Henrot</span><span class="prog"></span></button><button class="th" type="button" data-i="2" aria-label="Show Cannupa Hanska Luger, VOLUME (III)"><span class="thi"><img src="img/bos-volume-iii-s.jpg" srcset="img/bos-volume-iii-s.jpg 800w, img/bos-volume-iii.jpg 2000w" sizes="140px" width="3500" height="2333" alt="" loading="lazy" decoding="async"></span><span class="thl">Sydney</span><span class="prog"></span></button><button class="th" type="button" data-i="3" aria-label="Show Charles Atlas, Rashaun Mitchell &amp;amp; Silas Riener, Tesseract"><span class="thi"><img src="img/1487863461951_2015_charlie_atlas_175-s.jpg" srcset="img/1487863461951_2015_charlie_atlas_175-s.jpg 800w, img/1487863461951_2015_charlie_atlas_175.jpg 2000w" sizes="140px" width="2500" height="1668" alt="" loading="lazy" decoding="async"></span><span class="thl">Tesseract</span><span class="prog"></span></button><button class="th" type="button" data-i="4" aria-label="Show Ivan Cheng, 16"><span class="thi"><img src="img/1788098494780_ivan_cheng_16_show_baranova-293-s.jpg" srcset="img/1788098494780_ivan_cheng_16_show_baranova-293-s.jpg 800w, img/1788098494780_ivan_cheng_16_show_baranova-293.jpg 2000w" sizes="140px" width="2500" height="1667" alt="" loading="lazy" decoding="async"></span><span class="thl">Ivan Cheng</span><span class="prog"></span></button><button class="th" type="button" data-i="5" aria-label="Show Steadicam &amp;amp; camera"><span class="thi"><img src="img/1487858729610_image-asset-s.jpg" srcset="img/1487858729610_image-asset-s.jpg 800w, img/1487858729610_image-asset.jpg 2000w" sizes="140px" width="2500" height="1667" alt="" loading="lazy" decoding="async"></span><span class="thl">Steadicam</span><span class="prog"></span></button><button class="th" type="button" data-i="6" aria-label="Show Cannupa Hanska Luger, Buffalo Nation"><span class="thi"><img src="img/luger-buffalo-nation-denver-s.jpg" srcset="img/luger-buffalo-nation-denver-s.jpg 800w, img/luger-buffalo-nation-denver.jpg 2000w" sizes="140px" width="1200" height="800" alt="" loading="lazy" decoding="async"></span><span class="thl">Buffalo Nation</span><span class="prog"></span></button><button class="th" type="button" data-i="7" aria-label="Show Nomad 2, Charlestown Navy Yard"><span class="thi"><img src="img/1767447480406_pxl_20250517_213952306-s.jpg" srcset="img/1767447480406_pxl_20250517_213952306-s.jpg 800w, img/1767447480406_pxl_20250517_213952306.jpg 2000w" sizes="140px" width="2500" height="1877" alt="" loading="lazy" decoding="async"></span><span class="thl">Nomad 2</span><span class="prog"></span></button><button class="th" type="button" data-i="8" aria-label="Show Lucy Raven, Demolition of a Wall"><span class="thi"><img src="img/raven-demolition-whitney-s.jpg" srcset="img/raven-demolition-whitney-s.jpg 800w, img/raven-demolition-whitney.jpg 2000w" sizes="140px" width="2048" height="1536" alt="" loading="lazy" decoding="async"></span><span class="thl">Whitney</span><span class="prog"></span></button><button class="th" type="button" data-i="9" aria-label="Show Lyle Ashton Harris, On Oracle"><span class="thi"><img src="img/1788098494634_20260729_air_lyleashtonharrisperformance_elysemertz-28-s.jpg" srcset="img/1788098494634_20260729_air_lyleashtonharrisperformance_elysemertz-28-s.jpg 800w, img/1788098494634_20260729_air_lyleashtonharrisperformance_elysemertz-28.jpg 2000w" sizes="140px" width="2500" height="1667" alt="" loading="lazy" decoding="async"></span><span class="thl">Harris</span><span class="prog"></span></button></div>
+<button class="reelpause" type="button" aria-pressed="false">Pause</button>
+</div></div>
+<section class="now"><div class="wrap">
+<span class="nl">Now</span>
+<span>Technical Director, AIR Festival, Aspen Art Museum</span>
+<span>Director of Technical Operations, CS50 / University Theatre</span>
+<span>Freelance technical producer, editor, DP &amp; colorist</span>
+</div></section>
 <section class="wrap sect" id="work">
 <h2 class="sh">Selected work</h2>
-<div class="cues"><a class="cue" href="air.html"><span class="cue-img"><img style="view-transition-name:p-air" src="img/1788098492357_camille_henrot_0730_baranova-2496-s.jpg" srcset="img/1788098492357_camille_henrot_0730_baranova-2496-s.jpg 800w, img/1788098492357_camille_henrot_0730_baranova-2496.jpg 2000w" sizes="(max-width: 700px) 100vw, 1320px" width="2500" height="1667" alt="Camille Henrot, Commedia dell’arte, AIR 2026" loading="lazy" decoding="async"></span><span class="cue-gel"></span><span class="cue-t">AIR Festival</span><span class="cue-m">AIR Festival, Aspen Art Museum<br>Technical Director &amp; Documentation Supervisor, 2024–present</span></a><a class="cue noimg" href="university-theatre.html"><span class="cue-gel"></span><span class="cue-t">University Theatre / CS50</span><span class="cue-m">University Theatre &amp; Regent Theatre / CS50<br>Director of Technical Operations, 2026–present</span></a><a class="cue" href="freelance.html"><span class="cue-img"><img style="view-transition-name:p-freelance" src="img/bos-volume-iii-s.jpg" srcset="img/bos-volume-iii-s.jpg 800w, img/bos-volume-iii.jpg 2000w" sizes="(max-width: 700px) 100vw, 1320px" width="3500" height="2333" alt="Cannupa Hanska Luger, VOLUME (III – White Bay Power Station, Australia), 2026. Installation view, 25th Biennale of Sydney" loading="lazy" decoding="async"></span><span class="cue-gel"></span><span class="cue-t">Freelance</span><span class="cue-m">Cannupa Hanska Luger, Beatriz Cortez, Marina Rosenfeld, Lucy Raven, Grisha Coleman<br>Technical direction, production, editing &amp; color, 2022–present</span></a><a class="cue" href="empac.html"><span class="cue-img"><img style="view-transition-name:p-empac" src="img/1487863461951_2015_charlie_atlas_175-s.jpg" srcset="img/1487863461951_2015_charlie_atlas_175-s.jpg 800w, img/1487863461951_2015_charlie_atlas_175.jpg 2000w" sizes="(max-width: 700px) 100vw, 1320px" width="2500" height="1668" alt="Charles Atlas, Rashaun Mitchell &amp; Silas Riener, Tesseract, at EMPAC" loading="lazy" decoding="async"></span><span class="cue-gel"></span><span class="cue-t">EMPAC</span><span class="cue-m">Experimental Media and Performing Arts Center, Rensselaer<br>Video Engineering &amp; Production, 2008–2024</span></a><a class="cue" href="camera.html"><span class="cue-img"><img style="view-transition-name:p-camera" src="img/1487858729610_image-asset-s.jpg" srcset="img/1487858729610_image-asset-s.jpg 800w, img/1487858729610_image-asset.jpg 2000w" sizes="(max-width: 700px) 100vw, 1320px" width="2500" height="1667" alt="Steadicam operator filming a performer" loading="lazy" decoding="async"></span><span class="cue-gel"></span><span class="cue-t">Camera &amp; Steadicam</span><span class="cue-m">Steadicam · Camera · DP, Reel & stills</span></a></div>
+<div class="posters"><a class="poster" href="air.html"><div class="pv"><img style="view-transition-name:p-air" src="img/1788098492357_camille_henrot_0730_baranova-2496-s.jpg" srcset="img/1788098492357_camille_henrot_0730_baranova-2496-s.jpg 800w, img/1788098492357_camille_henrot_0730_baranova-2496.jpg 2000w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 260px" width="2500" height="1667" alt="Camille Henrot, Commedia dell’arte, AIR 2026" loading="lazy" decoding="async"></div><p class="pk">Technical direction</p><h3>AIR Festival</h3><p class="ps">Henrot, Barney, Raven, Trecartin</p></a><a class="poster" href="university-theatre.html"><div class="pv stat"><b>2.55M</b><span>subscribers on CS50’s YouTube channel</span></div><p class="pk">Director of Technical Operations</p><h3>University Theatre / CS50</h3><p class="ps">Black box studio, Regent Theatre &amp; live-stream control room</p></a><a class="poster" href="freelance.html"><div class="pv"><img style="view-transition-name:p-freelance" src="img/bos-volume-iii-s.jpg" srcset="img/bos-volume-iii-s.jpg 800w, img/bos-volume-iii.jpg 2000w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 260px" width="3500" height="2333" alt="Cannupa Hanska Luger, VOLUME (III – White Bay Power Station, Australia), 2026. Installation view, 25th Biennale of Sydney" loading="lazy" decoding="async"></div><p class="pk">Producer, editor, DP &amp; colorist</p><h3>Freelance</h3><p class="ps">Luger at the Biennale of Sydney, Cortez, Rosenfeld, Raven</p></a><a class="poster" href="empac.html"><div class="pv"><img style="view-transition-name:p-empac" src="img/1487863461951_2015_charlie_atlas_175-s.jpg" srcset="img/1487863461951_2015_charlie_atlas_175-s.jpg 800w, img/1487863461951_2015_charlie_atlas_175.jpg 2000w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 260px" width="2500" height="1668" alt="Charles Atlas, Rashaun Mitchell &amp; Silas Riener, Tesseract, at EMPAC" loading="lazy" decoding="async"></div><p class="pk">Video engineering &amp; production</p><h3>EMPAC</h3><p class="ps">Charles Atlas, Laurie Anderson, Martine Syms</p></a><a class="poster" href="camera.html"><div class="pv"><img style="view-transition-name:p-camera" src="img/1487858729610_image-asset-s.jpg" srcset="img/1487858729610_image-asset-s.jpg 800w, img/1487858729610_image-asset.jpg 2000w" sizes="(max-width: 700px) 50vw, (max-width: 1100px) 33vw, 260px" width="2500" height="1667" alt="Steadicam operator filming a performer" loading="lazy" decoding="async"></div><p class="pk">Steadicam, camera &amp; DP</p><h3>Camera &amp; Steadicam</h3><p class="ps">Atlas, Syms, Rawls, Luger</p></a></div>
 </section>
-<section class="wrap sect">
-<h2 class="sh">Collaborators</h2>
-<div class="crawl" id="crawl"><div class="row r1" aria-hidden="true"><div class="track"><span>Matthew Barney</span><span>Camille Henrot</span><span>Lucy Raven</span><span>Deantoni Parks</span><span>Ryan Trecartin</span><span>Jason Moran</span><span>Cannupa Hanska Luger</span><span>Kali Malone</span><span>Lyle Ashton Harris</span><span>Ivan Cheng</span><span>Los Thuthanaka</span><span>Apichatpong Weerasethakul</span><span>Rafiq Bhatia</span><span>Jota Mombaça</span><span>Caroline Polachek</span><span>Charles Atlas</span><span>Matthew Barney</span><span>Camille Henrot</span><span>Lucy Raven</span><span>Deantoni Parks</span><span>Ryan Trecartin</span><span>Jason Moran</span><span>Cannupa Hanska Luger</span><span>Kali Malone</span><span>Lyle Ashton Harris</span><span>Ivan Cheng</span><span>Los Thuthanaka</span><span>Apichatpong Weerasethakul</span><span>Rafiq Bhatia</span><span>Jota Mombaça</span><span>Caroline Polachek</span><span>Charles Atlas</span></div></div><div class="row r2" aria-hidden="true"><div class="track"><span>Rashaun Mitchell &amp; Silas Riener</span><span>Laurie Anderson</span><span>The Wooster Group</span><span>Martine Syms</span><span>Wu Tsang</span><span>Will Rawls</span><span>Clarissa Tossin</span><span>Beatriz Santiago Muñoz</span><span>Alice Sheppard / Kinetic Light</span><span>Ephraim Asili</span><span>Brent Green</span><span>Jem Cohen</span><span>Mariam Ghani</span><span>Grisha Coleman</span><span>Beatriz Cortez</span><span>Marina Rosenfeld</span><span>Rashaun Mitchell &amp; Silas Riener</span><span>Laurie Anderson</span><span>The Wooster Group</span><span>Martine Syms</span><span>Wu Tsang</span><span>Will Rawls</span><span>Clarissa Tossin</span><span>Beatriz Santiago Muñoz</span><span>Alice Sheppard / Kinetic Light</span><span>Ephraim Asili</span><span>Brent Green</span><span>Jem Cohen</span><span>Mariam Ghani</span><span>Grisha Coleman</span><span>Beatriz Cortez</span><span>Marina Rosenfeld</span></div></div></div><p class="sr">Matthew Barney · Camille Henrot · Lucy Raven · Deantoni Parks · Ryan Trecartin · Jason Moran · Cannupa Hanska Luger · Kali Malone · Lyle Ashton Harris · Ivan Cheng · Los Thuthanaka · Apichatpong Weerasethakul · Rafiq Bhatia · Jota Mombaça · Caroline Polachek · Charles Atlas · Rashaun Mitchell &amp; Silas Riener · Laurie Anderson · The Wooster Group · Martine Syms · Wu Tsang · Will Rawls · Clarissa Tossin · Beatriz Santiago Muñoz · Alice Sheppard / Kinetic Light · Ephraim Asili · Brent Green · Jem Cohen · Mariam Ghani · Grisha Coleman · Beatriz Cortez · Marina Rosenfeld</p><button class="crawlbtn" type="button" aria-controls="crawl" aria-pressed="false">Pause</button>
-</section>
-<section class="wrap sect">
-<h2 class="sh">Press</h2>
-<ul class="press"><li><a href="https://news.artnet.com/art-world/air-festival-actively-managed-audience-2793902">Artnet</a></li><li><a href="https://www.artnews.com/art-news/news/aspen-air-festival-2026-1234794519/">ARTnews</a></li><li><a href="https://www.frieze.com/article/aspen-air-art-summit-opinion">Frieze</a></li><li><span>The Guardian</span></li><li><a href="https://www.culturedmag.com/article/2026/08/05/art-what-is-aspen-air-festival-report/">Cultured</a></li><li><a href="https://flash---art.com/2025/08/air-aspen-art-as-atmospheric-pressure/">Flash Art</a></li><li><a href="https://www.latimes.com/entertainment/arts/la-et-cm-tesseract-review-20171202-story.html">Los Angeles Times</a></li></ul>
+<section class="cband"><div class="wrap sect">
+<h2 class="sh">Credits</h2>
+<dl class="credits"><div><dt>Technical direction</dt><dd>Matthew Barney · Camille Henrot · Lucy Raven · Ryan Trecartin · Cannupa Hanska Luger</dd></div><div><dt>Steadicam</dt><dd>Charles Atlas · Martine Syms · Will Rawls · Kinetic Light</dd></div><div><dt>Camera</dt><dd>Laurie Anderson · Ephraim Asili · Brent Green</dd></div><div><dt>Editing &amp; color</dt><dd>Cannupa Hanska Luger · Marina Rosenfeld</dd></div></dl>
+</div></section>
+<section class="wrap sect endrow">
+<div><h2 class="sh">As seen in</h2><ul class="press"><li><a href="https://news.artnet.com/art-world/air-festival-actively-managed-audience-2793902">Artnet</a></li><li><a href="https://www.artnews.com/art-news/news/aspen-air-festival-2026-1234794519/">ARTnews</a></li><li><a href="https://www.frieze.com/article/aspen-air-art-summit-opinion">Frieze</a></li><li><span>The Guardian</span></li><li><a href="https://www.culturedmag.com/article/2026/08/05/art-what-is-aspen-air-festival-report/">Cultured</a></li><li><a href="https://flash---art.com/2025/08/air-aspen-art-as-atmospheric-pressure/">Flash Art</a></li><li><a href="https://www.latimes.com/entertainment/arts/la-et-cm-tesseract-review-20171202-story.html">Los Angeles Times</a></li></ul></div>
+<a class="btn" href="contact.html">Start a project</a>
 </section>
 </main>
 <footer class="foot"><div class="wrap">
@@ -370,6 +483,53 @@ figcaption,.credit{font-size:13px;color:var(--mute);line-height:1.45}
     });
   }, { passive: true });
   document.addEventListener('focusin', () => top && top.classList.remove('hide'));
+
+  // Preview-only colour switcher (remembered while browsing the preview)
+  const ts = document.querySelector('.tswitch');
+  if (ts) {
+    const set = t => { if (t) document.documentElement.dataset.theme = t; else delete document.documentElement.dataset.theme;
+      ts.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === t)); try { localStorage.setItem('rj-theme', t); } catch (e) {} };
+    let saved = null; try { saved = localStorage.getItem('rj-theme'); } catch (e) {}
+    set(saved !== null ? saved : (document.documentElement.dataset.theme || ''));
+    ts.addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) set(b.dataset.t); });
+  }
+
+  // Hero reel: crossfading slides, thumbnail strip, pause
+  const reel = document.querySelector('.bhero'), bar = document.querySelector('.reelbar');
+  if (reel && bar) {
+    const slides = [...reel.querySelectorAll('.slide')], ths = [...bar.querySelectorAll('.th')];
+    const cap = document.getElementById('reelcap'), pbtn = bar.querySelector('.reelpause');
+    let cur = 0, userPaused = false, holds = 0;
+    const go = i => {
+      cur = (i + slides.length) % slides.length;
+      slides.forEach((s, n) => s.classList.toggle('on', n === cur));
+      ths.forEach((t, n) => { t.classList.toggle('on', n === cur); if (n === cur) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
+      const s = slides[cur];
+      cap.href = s.dataset.h;
+      cap.innerHTML = `<span class="rc-t">${s.dataset.t}</span><span class="rc-c">${s.dataset.c}</span><span class="rc-go">See the project →</span>`;
+      cap.classList.remove('swap'); void cap.offsetWidth; cap.classList.add('swap');
+      const th = ths[cur], box = th.parentElement;
+      if (th.offsetLeft < box.scrollLeft || th.offsetLeft + th.offsetWidth > box.scrollLeft + box.clientWidth) box.scrollTo({ left: th.offsetLeft - 8, behavior: 'smooth' });
+    };
+    const sync = () => bar.classList.toggle('reel-paused', userPaused || holds > 0);
+    ths.forEach((t, n) => {
+      t.addEventListener('click', () => go(n));
+      t.querySelector('.prog').addEventListener('animationend', () => go(cur + 1));
+    });
+    pbtn.addEventListener('click', () => { userPaused = !userPaused; pbtn.setAttribute('aria-pressed', userPaused); pbtn.textContent = userPaused ? 'Play' : 'Pause'; sync(); });
+    // stop while someone is reading the caption or using the strip with a keyboard
+    [cap, bar].forEach(el => {
+      el.addEventListener('focusin', () => { holds++; sync(); });
+      el.addEventListener('focusout', () => { holds--; sync(); });
+    });
+    cap.addEventListener('mouseenter', () => { holds++; sync(); });
+    cap.addEventListener('mouseleave', () => { holds--; sync(); });
+    // swipe on the photo
+    let sx = null;
+    reel.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+    reel.addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); sx = null; });
+    document.addEventListener('visibilitychange', () => { holds += document.hidden ? 1 : -1; sync(); });
+  }
 
   // Credit crawl: pause / play
   const crawl = document.getElementById('crawl'), btn = document.querySelector('.crawlbtn');
