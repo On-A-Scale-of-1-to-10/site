@@ -432,13 +432,13 @@ html[data-theme="stone"] .cband .credits div{border-color:#C3BDB2}
 </main>
 <footer class="foot"><div class="wrap">
 <div><strong>Ryan Jenkins</strong><br>Technical Director &amp; Producer<br>Worcester, MA</div>
-<div><span class="todo">Email address goes here</span><br><a href="tel:+17742610273">774.261.0273</a></div>
+<div><span class="todo js-email">Email address goes here</span><br><a href="tel:+17742610273">774.261.0273</a></div>
 <div><a href="https://www.linkedin.com/in/ryan-jenkins-63a50343/">LinkedIn ↗</a><br><a href="https://www.instagram.com/ryantjenkins/">Instagram @ryantjenkins ↗</a></div>
 <div class="copy">© 2026 Ryan Jenkins. Photographs © their photographers.</div>
 </div></footer>
 <dialog class="lightbox" aria-label="Image viewer"><img alt=""><p class="lbcap"></p>
 <button class="lbx" type="button" aria-label="Close">×</button><button class="lbp" type="button" aria-label="Previous image">‹</button><button class="lbn" type="button" aria-label="Next image">›</button></dialog>
-<script>{
+<script src="email.js"></script><script>{
   // YouTube: load the player only when someone clicks (faster pages, no tracking until play)
   for (const b of document.querySelectorAll('.yt')) {
     b.addEventListener('click', () => {
@@ -500,6 +500,10 @@ html[data-theme="stone"] .cband .credits div{border-color:#C3BDB2}
     });
   }, { passive: true });
   document.addEventListener('focusin', () => top && top.classList.remove('hide'));
+
+  // Email address comes from email.js (one place to edit)
+  const em = (window.SITE_EMAIL || '').trim();
+  if (em) document.querySelectorAll('.js-email').forEach(s => { const a = document.createElement('a'); a.href = 'mailto:' + em; a.textContent = em; s.replaceWith(a); });
 
   // Preview-only colour switcher (remembered while browsing the preview)
   const ts = document.querySelector('.tswitch');
