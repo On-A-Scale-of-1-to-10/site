@@ -279,9 +279,9 @@ figcaption,.credit{font-size:13px;color:var(--mute);line-height:1.45}
 .th:hover .thi img{transform:scale(1.06)}
 .thl{display:block;margin-top:7px;font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .3s}
 .th:hover .thl,.th.on .thl{color:var(--ink)}
-.prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--rule)}
-.th.on .prog::after{content:"";position:absolute;inset:0;background:var(--gel);transform-origin:left;animation:prog 6s linear both}
-.reel-paused .th.on .prog::after{animation-play-state:paused}
+.thprog{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--rule)}
+.th.on .thprog::after{content:"";position:absolute;inset:0;background:var(--gel);transform-origin:left;animation:prog 6s linear both}
+.reel-paused .th.on .thprog::after{animation-play-state:paused}
 @keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .reelpause{flex:0 0 auto;align-self:center;background:none;color:var(--ink);border:1px solid var(--rule);font:inherit;font-size:14px;min-height:44px;padding:0 16px;cursor:pointer}
 .reelpause:hover{border-color:var(--gel);color:var(--gel)}
@@ -372,7 +372,7 @@ html[data-theme] .top nav a:hover{color:var(--ink)}
 html[data-theme] .top nav a[aria-current]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--gel);text-decoration-thickness:2px;text-underline-offset:.35em}
 html[data-theme] .thl,html[data-theme] .ps,html[data-theme] .credits dt{color:var(--mute)}
 html[data-theme] .th.on .thl{color:var(--ink);font-weight:600}
-html[data-theme] .th.on .prog::after{background:var(--gel)}
+html[data-theme] .th.on .thprog::after{background:var(--gel)}
 html[data-theme] .sh{color:var(--mute);font-size:15px;font-weight:600}
 html[data-theme] .pk{color:var(--gel);font-weight:600}
 html[data-theme] .press span{color:var(--mute)}
@@ -508,7 +508,7 @@ html[data-theme="stone"] .cband .credits div{border-color:#C3BDB2}
     const sync = () => bar.classList.toggle('reel-paused', userPaused || holds > 0);
     ths.forEach((t, n) => {
       t.addEventListener('click', () => go(n));
-      t.querySelector('.prog').addEventListener('animationend', () => go(cur + 1));
+      t.querySelector('.thprog').addEventListener('animationend', () => go(cur + 1));
     });
     pbtn.addEventListener('click', () => { userPaused = !userPaused; pbtn.setAttribute('aria-pressed', userPaused); pbtn.textContent = userPaused ? 'Play' : 'Pause'; sync(); });
     // stop while someone is reading the caption or using the strip with a keyboard
